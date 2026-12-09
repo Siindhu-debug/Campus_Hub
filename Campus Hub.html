@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+<title>Campus Hub</title>
+<meta name="claude:search" content="Interactive prototype of Campus Hub, a pooled evening food delivery service for university hostels. Students pick a block and time window, search restaurants, join a run, and watch simulated Swiggy MCP calls in a log panel. Includes an AI demand planner tab. Orange and navy, light theme.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--or:#FC8019;--dk:#1F1F2E;--mut:#6B7280;--tint:#FFF3E8;--line:#E5E7EB;--ok:#3D9970}
+*{box-sizing:border-box}body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-family:Calibri,Arial,sans-serif;background:#FAF7F4;color:var(--dk)}
+header{background:var(--dk);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font:700 21px Cambria,Georgia,serif}header p{margin:3px 0 0;color:#FDBA74;font-size:13px}
+.pill{background:#2B2B40;color:#FDBA74;border-radius:14px;padding:5px 12px;font-size:12px}
+nav{display:flex;gap:8px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+nav button{border:0;background:var(--tint);color:var(--dk);padding:8px 16px;border-radius:20px;font:600 14px Calibri,Arial;cursor:pointer}
+nav button.on{background:var(--or);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;max-width:1240px;margin:16px auto;padding:0 16px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font:700 17px Cambria,Georgia,serif;margin:0 0 10px}label.l{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+select,input[type=text]{font:14px Calibri,Arial;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button.act{background:var(--or);color:#fff;border:0;font:700 14px Calibri,Arial;padding:10px 14px;border-radius:10px;cursor:pointer;width:100%;margin-top:10px}
+button.act:disabled{background:#d1d5db;cursor:default}button.sec{background:var(--dk);width:auto;margin:0}
+.srch{display:flex;gap:8px;margin-top:6px}.srch input{flex:1}.srch button{width:auto;margin:0;padding:8px 16px}
+.rest{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.rest:hover,.rest.sel{border-color:var(--or);background:var(--tint)}.rest b{font-size:14px}.rest small{color:var(--mut);display:block;font-size:12px}
+.badge{background:#E8F5EE;color:var(--ok);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700}
+.item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #F3F4F6;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:26px;height:26px;border-radius:13px;border:1px solid var(--or);background:#fff;color:var(--or);font-weight:700;cursor:pointer}
+.slots{display:flex;gap:5px;margin:8px 0}.slot{flex:1;height:24px;border-radius:6px;background:#EEE;transition:background .3s}.slot.f{background:var(--or)}
+.big{font:700 26px Cambria,Georgia,serif;color:var(--or)}.mut{color:var(--mut);font-size:12px}
+.note{background:var(--tint);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px}
+.chip{display:inline-block;border-radius:14px;padding:5px 11px;font-size:12px;background:#EEE;color:var(--mut);margin:3px 4px 3px 0}.chip.on{background:var(--or);color:#fff}.chip.done{background:var(--ok);color:#fff}
+.ocard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:4px}
+.ocard .st{font-weight:700;color:var(--or);text-align:right}.ocard.dn .st{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:5px;height:160px;margin:10px 0 4px}.bar{flex:1;background:#FDBA74;border-radius:4px 4px 0 0;position:relative;min-height:2px}.bar.pk{background:var(--or)}
+.bar span{position:absolute;top:-15px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}.lbl{display:flex;gap:5px}.lbl div{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.days button{padding:5px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer}.days button.on{background:var(--dk);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:var(--tint);border-radius:12px;padding:11px}.kpi b{display:block;font:700 21px Cambria,Georgia,serif;color:var(--or)}
+aside.log{background:#12121C;color:#D1D5DB;border-radius:14px;padding:0;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
+.lh{padding:11px 14px;border-bottom:1px solid #2B2B40;font:700 13px Calibri,Arial;color:#fff;display:flex;justify-content:space-between;gap:8px}.lh em{font-weight:400;color:#FDBA74;font-style:normal}
+#logbody{overflow-y:auto;padding:8px 12px;font:11px/1.45 Consolas,Menlo,monospace;min-height:300px;max-height:620px}
+.ln{margin:2px 0;word-break:break-word}.ln.req b{color:#FDBA74}.ln.req::before{content:"→ ";color:#6B7280}.ln.res{color:#86EFAC;padding-left:10px}.ln.err{color:#FCA5A5;padding-left:10px}
+</style>
+<header><div><h1>Campus Hub</h1><p>Pooled evening delivery for Aditya University hostels, ordered through Swiggy MCP</p></div><span class="pill" id="mode"></span></header>
+<nav><button id="t1" class="on" onclick="tab(1)">Student app</button><button id="t2" onclick="tab(2)">Hub run</button><button id="t3" onclick="tab(3)">AI planner</button></nav>
+<div class="wrap"><main>
+<section id="s1">
+ <div class="card"><h2>Delivering to</h2><div id="addr" class="mut">Connecting to Swiggy MCP...</div></div>
+ <div class="card"><h2>Pick your run</h2>
+  <div class="row">
+   <div><label class="l">Your hostel block</label><select id="blk"></select></div>
+   <div><label class="l">Day</label><select id="day"><option value="1">Weekday</option><option value="5">Weekend</option></select></div>
+   <div><label class="l">Order window</label><select id="hr"><option value="19">7-8 PM</option><option value="20" selected>8-9 PM</option><option value="21">9-10 PM</option></select></div>
+  </div>
+  <div class="note" id="fc"></div>
+  <label class="l">Search restaurants near the pickup point (from Swiggy)</label>
+  <div class="srch"><input type="text" id="q" value="biryani"><button class="act sec" onclick="doSearch()">Search</button></div>
+  <div id="results"></div>
+ </div>
+ <div class="card" id="menucard" style="display:none"><h2 id="mtitle"></h2><div id="menu"></div>
+  <div class="mut" style="margin-top:8px">Items: <b id="sub">₹0</b></div>
+  <button class="act" id="go" onclick="joinRun()" disabled>Join the run</button></div>
+ <div class="card" id="run" style="display:none"><h2>Your pooled run</h2>
+  <div class="mut" id="runinfo"></div><div class="slots" id="slots"></div>
+  <div class="row"><div><span class="mut">Your delivery fee</span><div class="big" id="fee"></div></div><div><span class="mut">Status</span><div class="big" id="status" style="font-size:18px"></div></div></div>
+  <div class="note" id="runnote"></div></div>
+</section>
+<section id="s2" style="display:none">
+ <div class="card"><h2>Pool for this run</h2><div id="pool" class="mut">No run in progress. Join a run from the Student app.</div></div>
+ <div class="card"><h2>Swiggy orders placed through MCP</h2><div id="orders" class="mut">Orders appear here when the run closes.</div></div>
+ <div class="card"><h2>Campus runner</h2><div id="stages"></div><div class="note" id="runner">Waiting for a run to close.</div></div>
+ <div class="card" id="sumcard" style="display:none"><h2>Run summary</h2><div class="kpis" id="sum"></div></div>
+</section>
+<section id="s3" style="display:none">
+ <div class="card"><h2>Demand forecast by hour</h2><div class="days" id="days"></div>
+  <div class="mut">Forecast student orders per hour across all hostel blocks (7-10 PM peak highlighted)</div><div class="bars" id="bars"></div><div class="lbl" id="lbl"></div></div>
+ <div class="card"><h2>Peak-window run plan (7-10 PM)</h2><div style="overflow-x:auto"><table id="plan"></table></div>
+  <div class="note">The planner turns the forecast into a hold time: how long a run waits to fill before leaving. Busy hours get short holds, quiet hours longer ones. A runner completes about 1.5 runs per hour.</div></div>
+ <div class="card"><h2>How well does it work? (14 held-out days, simulated)</h2><div class="kpis" id="kpis"></div><div class="note" id="kpinote"></div></div>
+</section>
+</main>
+<aside class="log"><div class="lh"><span>Swiggy MCP calls <span id="cnt" style="color:#9CA3AF;font-weight:400"></span></span><em id="lm"></em></div><div id="logbody"></div></aside></div>
+<script>
+const D={"forecast": {"0": {"boys": {"8": 1.66, "9": 1.37, "10": 2.29, "11": 2.75, "12": 6.23, "13": 5.92, "14": 3.65, "15": 3.65, "16": 4.46, "17": 6.78, "18": 8.86, "19": 24.33, "20": 28.24, "21": 27.19, "22": 14.58, "23": 6.81}, "girls": {"8": 1.19, "9": 0.98, "10": 1.67, "11": 1.96, "12": 3.93, "13": 3.91, "14": 2.46, "15": 2.46, "16": 2.91, "17": 4.41, "18": 6.04, "19": 20.45, "20": 24.04, "21": 23.26, "22": 10.97, "23": 4.68}}, "1": {"boys": {"8": 1.49, "9": 1.39, "10": 2.21, "11": 2.65, "12": 6.01, "13": 5.71, "14": 3.26, "15": 3.26, "16": 4.3, "17": 6.62, "18": 8.75, "19": 24.02, "20": 28.52, "21": 26.35, "22": 14.03, "23": 6.12}, "girls": {"8": 1.07, "9": 1.0, "10": 1.61, "11": 1.89, "12": 3.79, "13": 3.77, "14": 2.15, "15": 2.15, "16": 2.79, "17": 4.29, "18": 5.93, "19": 19.77, "20": 23.77, "21": 22.08, "22": 10.4, "23": 4.28}}, "2": {"boys": {"8": 1.49, "9": 1.39, "10": 2.27, "11": 2.81, "12": 6.95, "13": 6.6, "14": 3.53, "15": 3.53, "16": 4.61, "17": 7.18, "18": 9.51, "19": 26.84, "20": 31.82, "21": 31.11, "22": 18.2, "23": 6.74}, "girls": {"8": 1.07, "9": 1.0, "10": 1.66, "11": 2.01, "12": 4.39, "13": 4.36, "14": 2.33, "15": 2.33, "16": 2.98, "17": 4.56, "18": 6.28, "19": 21.45, "20": 25.76, "21": 25.23, "22": 13.07, "23": 4.53}}, "3": {"boys": {"8": 1.68, "9": 1.52, "10": 2.37, "11": 2.88, "12": 6.91, "13": 6.56, "14": 3.5, "15": 3.5, "16": 4.49, "17": 6.94, "18": 9.13, "19": 25.65, "20": 30.92, "21": 29.75, "22": 17.41, "23": 6.43}, "girls": {"8": 1.19, "9": 1.08, "10": 1.72, "11": 2.05, "12": 4.36, "13": 4.33, "14": 2.31, "15": 2.31, "16": 2.9, "17": 4.41, "18": 6.03, "19": 20.46, "20": 24.97, "21": 24.08, "22": 12.47, "23": 4.3}}, "4": {"boys": {"8": 1.56, "9": 1.44, "10": 2.27, "11": 2.88, "12": 6.91, "13": 6.56, "14": 3.5, "15": 3.5, "16": 4.49, "17": 6.94, "18": 9.31, "19": 26.22, "20": 31.09, "21": 30.6, "22": 18.02, "23": 6.57}, "girls": {"8": 1.11, "9": 1.02, "10": 1.64, "11": 2.05, "12": 4.36, "13": 4.33, "14": 2.31, "15": 2.31, "16": 2.9, "17": 4.41, "18": 6.14, "19": 20.92, "20": 25.11, "21": 24.67, "22": 12.86, "23": 4.38}}, "5": {"boys": {"8": 1.9, "9": 1.75, "10": 3.43, "11": 3.7, "12": 9.04, "13": 8.66, "14": 4.44, "15": 4.44, "16": 5.73, "17": 8.18, "18": 12.58, "19": 35.39, "20": 41.14, "21": 40.67, "22": 22.13, "23": 9.32}, "girls": {"8": 1.36, "9": 1.25, "10": 2.51, "11": 2.62, "12": 5.89, "13": 5.89, "14": 3.02, "15": 3.02, "16": 3.93, "17": 5.68, "18": 8.81, "19": 29.32, "20": 34.51, "21": 34.06, "22": 15.79, "23": 6.02}}, "6": {"boys": {"8": 1.77, "9": 1.63, "10": 3.18, "11": 3.52, "12": 8.36, "13": 8.24, "14": 4.47, "15": 4.47, "16": 5.77, "17": 8.23, "18": 12.5, "19": 35.13, "20": 40.03, "21": 40.52, "22": 22.1, "23": 9.28}, "girls": {"8": 1.27, "9": 1.17, "10": 2.33, "11": 2.5, "12": 5.44, "13": 5.62, "14": 3.05, "15": 3.05, "16": 3.96, "17": 5.73, "18": 8.78, "19": 29.6, "20": 35.32, "21": 34.51, "22": 15.81, "23": 6.01}}}, "metrics": {"peak_hour_mae_model": 9.18, "peak_hour_mae_naive": 17.81, "mean_peak_hour_orders": 56.6, "test_days": 14, "data": "synthetic (see ai/generate_data.py)"}, "sim": {"fixed_20min": {"orders_per_run": 4.84, "avg_fill_pct": 48.4, "avg_wait_min": 45.7, "cost_per_order": 31.0}, "adaptive": {"orders_per_run": 5.63, "avg_fill_pct": 56.3, "avg_wait_min": 48.0, "cost_per_order": 26.6}, "peak_fixed_20min": {"orders_per_run": 8.46, "avg_fill_pct": 84.6, "avg_wait_min": 44.3, "cost_per_order": 17.7}, "peak_adaptive": {"orders_per_run": 8.46, "avg_fill_pct": 84.6, "avg_wait_min": 44.3, "cost_per_order": 17.7}}, "holds": {"0": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 20, "21": 20, "22": 30, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 25, "20": 20, "21": 25, "22": 30, "23": 30}}, "1": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 20, "21": 20, "22": 30, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 25, "20": 25, "21": 25, "22": 30, "23": 30}}, "2": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 20, "21": 20, "22": 30, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 25, "20": 20, "21": 20, "22": 30, "23": 30}}, "3": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 20, "21": 20, "22": 30, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 25, "20": 20, "21": 20, "22": 30, "23": 30}}, "4": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 20, "21": 20, "22": 30, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 25, "20": 20, "21": 20, "22": 30, "23": 30}}, "5": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 15, "20": 15, "21": 15, "22": 25, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 15, "21": 15, "22": 30, "23": 30}}, "6": {"boys": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 15, "20": 15, "21": 15, "22": 25, "23": 30}, "girls": {"8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 20, "20": 15, "21": 15, "22": 30, "23": 30}}}, "params": {"cap": 10, "run_cost": 150, "travel": 35}};
+const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const CAP=D.params.cap, RUN=D.params.run_cost, DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const fee=n=>Math.round(60-20*(Math.min(n,CAP)-1)/(CAP-1));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// ---- Peddapuram restaurants: names and ratings from Swiggy's public Peddapuram listing; menus, prices, times are ILLUSTRATIVE ----
+const REST=[
+ {id:"r1",name:"Jaya Residency",cuisines:["Biryani","South Indian","North Indian","Chinese"],avgRating:4.6,areaName:"Rama Rao Peta",costForTwo:400,distanceKm:1.4,deliveryTimeMinutes:26,veg:false},
+ {id:"r2",name:"Kokila Restaurant",cuisines:["South Indian"],avgRating:4.5,areaName:"Bhanugudi",costForTwo:200,distanceKm:1.1,deliveryTimeMinutes:22,veg:false},
+ {id:"r3",name:"Good Morning Tiffins",cuisines:["South Indian"],avgRating:4.4,areaName:"Bhanugudi",costForTwo:150,distanceKm:1.0,deliveryTimeMinutes:20,veg:true},
+ {id:"r4",name:"The Udhayum Cafe",cuisines:["South Indian","Andhra","Kerala"],avgRating:4.4,areaName:"Bhanugudi",costForTwo:250,distanceKm:1.2,deliveryTimeMinutes:24,veg:false},
+ {id:"r5",name:"Sri Srinivasa Pure Veg Restaurant",cuisines:["South Indian","Beverages"],avgRating:4.3,areaName:"Shanti Nagar",costForTwo:250,distanceKm:1.8,deliveryTimeMinutes:27,veg:true},
+ {id:"r6",name:"Cherries Cafe",cuisines:["Andhra","South Indian","Indian","Fast Food","North Indian","Kerala"],avgRating:4.2,areaName:"Bhanugudi",costForTwo:300,distanceKm:1.3,deliveryTimeMinutes:25,veg:false},
+ {id:"r7",name:"Food Park Family Restaurant",cuisines:["Biryani","North Indian","South Indian","Chinese"],avgRating:4.2,areaName:"Peddapuram",costForTwo:400,distanceKm:2.2,deliveryTimeMinutes:30,veg:false},
+ {id:"r8",name:"Suruchi Tiffins",cuisines:["South Indian","Biryani"],avgRating:4.1,areaName:"Bhanugudi",costForTwo:200,distanceKm:1.5,deliveryTimeMinutes:24,veg:false}
+].map(r=>({...r,totalRatings:null,availabilityStatus:"OPEN"}));
+const MENU={r1:[["Chicken biryani",160,0],["Veg biryani",120,1],["Chicken fried rice",130,0],["Paneer butter masala",150,1]],
+ r2:[["Meals (veg)",90,1],["Masala dosa",60,1],["Ghee pongal",70,1],["Chicken curry meal",140,0]],
+ r3:[["Idli (3)",40,1],["Plain dosa",45,1],["Poori (2)",50,1],["Upma",35,1]],
+ r4:[["Andhra meals",110,0],["Egg dosa",70,0],["Veg meals",95,1],["Chicken fry",130,0]],
+ r5:[["Veg thali",100,1],["Rava dosa",65,1],["Curd rice",50,1],["Filter coffee",25,1]],
+ r6:[["Chicken fried rice",120,0],["Veg noodles",90,1],["Chicken roll",80,0],["Andhra chicken curry",140,0]],
+ r7:[["Chicken biryani",150,0],["Mutton biryani",230,0],["Veg biryani",110,1],["Tandoori chicken",190,0]],
+ r8:[["Chicken biryani",140,0],["Veg biryani",100,1],["Idli vada",50,1],["Pesarattu",55,1]]};
+Object.keys(MENU).forEach(k=>MENU[k]=MENU[k].map((m,i)=>({id:`${k}_m${i+1}`,name:m[0],price:m[1],isVeg:!!m[2],inStock:true,isBestseller:i==0,hasVariants:false,hasAddons:false})));
+const W=REST.map((_,i)=>1/(i+1));
+// ---- Swiggy MCP adapter: tool names and argument shapes follow Swiggy's Food MCP docs. SIMULATED transport; swap for a real MCP client in one place ----
+const sim={addresses:[],cart:null,orders:{},seq:0,
+ async call(name,a){await sleep(140+Math.random()*160);const ok=d=>({structuredContent:{success:true,data:d}});
+  const fail=m=>({structuredContent:{success:false,error:{message:m}}});
+  const price=items=>{const t=items.reduce((s,i)=>s+i.price*i.quantity,0),tax=10+Math.round(0.05*t);return{item_total:t,delivery_charge:30,taxes_and_charges:tax,to_pay:t+30+tax}};
+  switch(name){
+   case"get_addresses":return ok({addresses:sim.addresses.map(x=>({id:x.id,addressLine:x.addressLine,addressCategory:x.addressCategory})),resolution:{defaultAddressId:sim.addresses[0]?sim.addresses[0].id:null}});
+   case"create_address":{const x={id:"addr_hub_0001",addressLine:a.addressLine,addressCategory:a.addressCategory};sim.addresses.push(x);return ok({addressId:x.id})}
+   case"search_restaurants":{const q=(a.query||"").toLowerCase();if(!q)return fail("query cannot be empty");
+    const hit=REST.filter(r=>r.name.toLowerCase().includes(q)||r.cuisines.some(c=>c.toLowerCase().includes(q))||MENU[r.id].some(m=>m.name.toLowerCase().includes(q))).sort((x,y)=>y.avgRating-x.avgRating);
+    return ok({restaurants:hit,totalRestaurants:hit.length,hasMore:false,nextOffset:null,query:a.query})}
+   case"get_restaurant_menu":{const r=REST.find(x=>x.id===a.restaurantId);if(!r)return fail("restaurant not found");
+    return ok({restaurant:{id:r.id,name:r.name,cuisines:r.cuisines,avgRating:r.avgRating,isOpen:true},categories:[{title:"Popular",categoryId:"c1",totalItems:MENU[r.id].length,hasMoreItems:false,items:MENU[r.id]}],totalCategories:1,page:1,pageSize:5,hasMore:false})}
+   case"update_food_cart":{const r=REST.find(x=>x.id===a.restaurantId);const items=a.cartItems.map(ci=>{const m=MENU[r.id].find(z=>z.id===ci.menu_item_id);return{menu_item_id:m.id,name:m.name,quantity:ci.quantity,price:m.price,in_stock:true,final_price:m.price*ci.quantity}});
+    sim.cart={cart_id:"cart_"+(++sim.seq),restaurant:{id:r.id,name:r.name,area:r.areaName},items,item_count:items.reduce((s,i)=>s+i.quantity,0),pricing:price(items),offers:{coupon_applied:null,coupon_discount:0,free_delivery_applied:false},addressId:a.addressId};
+    return ok({data:sim.cart})}
+   case"get_food_cart":if(!sim.cart)return fail("cart is empty");return ok(sim.cart);
+   case"place_food_order":{if(!sim.cart)return fail("cart is empty");if(sim.cart.pricing.to_pay>1000)return fail("cart value exceeds the 1000 limit");
+    const id="ord_"+(1000+(++sim.seq));sim.orders[id]={step:0,rest:sim.cart.restaurant.name,items:sim.cart.items,total:sim.cart.pricing.to_pay};const c=sim.cart;sim.cart=null;
+    return{structuredContent:{success:true,normalizedStatus:"success",data:{orderId:id,status:"CONFIRMED",items:c.items,restaurantName:c.restaurant.name,totalAmount:c.pricing.to_pay,estimatedDelivery:"25-30 mins",deliveryAddress:"Campus Hub pickup point (partner shop), Peddapuram"}}}}
+   case"track_food_order":{const o=sim.orders[a.orderId];if(!o)return fail("order not found");const S=["CONFIRMED","PREPARING","OUT_FOR_DELIVERY","DELIVERED"],P=[10,40,75,100],E=["Arriving in 28 min","Arriving in 22 min","Arriving in 9 min","Delivered"];
+    o.step=Math.min(3,o.step+1);return ok({orders:[{orderId:a.orderId,title:o.rest,subtitle:"Order for the Campus Hub pickup point",orderStatus:S[o.step],etaText:E[o.step],progressPercentage:P[o.step],pollingDuration:10}]})}
+  }return fail("unknown tool "+name)}};
+// LIVE mode (untested): open index.html?live=http://localhost:8787/mcp, where a local bridge forwards {name,arguments} to Swiggy MCP with your OAuth session
+const LIVE=new URLSearchParams(location.search).get("live");
+const live={async call(name,a){const r=await fetch(LIVE,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,arguments:a})});return r.json()}};
+const TRANSPORT=LIVE?live:sim; let calls=0;
+$("mode").textContent=LIVE?"Swiggy MCP: live bridge":"Swiggy MCP: simulated responses";$("lm").textContent=LIVE?"live":"simulated";
+function logLine(k,h){const d=document.createElement("div");d.className="ln "+k;d.innerHTML=h;$("logbody").appendChild(d);$("logbody").scrollTop=1e9}
+const short=a=>esc(JSON.stringify(a,(k,v)=>Array.isArray(v)&&v.length>2?v.slice(0,2).concat(["..."]):v)).slice(0,150);
+function summarize(n,s){if(s.success===false)return "error: "+((s.error&&s.error.message)||"failed");const d=s.data;
+ switch(n){case"get_addresses":return d.addresses.length+" saved address(es)";case"create_address":return "addressId "+d.addressId;
+  case"search_restaurants":return d.restaurants.length+" restaurants, all OPEN";case"get_restaurant_menu":return d.categories.reduce((x,c)=>x+c.items.length,0)+" items";
+  case"update_food_cart":return "cart "+d.data.cart_id+": "+d.data.item_count+" items, item_total ₹"+d.data.pricing.item_total;
+  case"get_food_cart":return "to_pay ₹"+d.pricing.to_pay+" (limit 1000)";case"place_food_order":return d.orderId+" "+d.status;
+  case"track_food_order":return d.orders[0].orderStatus+" - "+d.orders[0].etaText}return "ok"}
+const mcp={async call(n,a){calls++;$("cnt").textContent="("+calls+")";logLine("req","<b>"+n+"</b> "+short(a));const r=await TRANSPORT.call(n,a),s=r.structuredContent;logLine(s.success===false?"err":"res",summarize(n,s));return s}};
+// ---- UI ----
+const BLOCKS=[...Array(7)].map((_,i)=>"B"+(i+1)).concat([...Array(5)].map((_,i)=>"G"+(i+1)));
+$("blk").innerHTML='<optgroup label="Boys hostels">'+BLOCKS.slice(0,7).map(b=>`<option>${b}</option>`).join("")+'</optgroup><optgroup label="Girls hostels">'+BLOCKS.slice(7).map(b=>`<option>${b}</option>`).join("")+'</optgroup>';
+function tab(n){for(const i of [1,2,3]){$("s"+i).style.display=i==n?"":"none";$("t"+i).className=i==n?"on":""}}
+let st={addr:null,rest:null,basket:{},pool:[],joined:false,timer:null};
+const zoneOf=b=>b[0]=="G"?"girls":"boys";
+function fcInfo(){const b=$("blk").value,z=zoneOf(b),d=$("day").value,h=+$("hr").value,rate=D.forecast[d][z][h],hold=D.holds[d][z][h];
+ const exp=Math.max(2,Math.min(CAP,Math.round(rate*hold/60)));$("fc").innerHTML=`AI forecast: about <b>${Math.round(rate)}</b> orders/hour from ${z} hostels in this window. The run waits up to <b>${hold} min</b> and should reach about <b>${exp}</b> orders.`;return{z,d,h,rate,hold,exp}}
+["blk","day","hr"].forEach(i=>$(i).addEventListener("change",fcInfo));fcInfo();
+async function init(){let r=await mcp.call("get_addresses",{});let id=r.data.resolution.defaultAddressId;
+ if(!id){r=await mcp.call("create_address",{fullAddress:"Campus Hub pickup point (partner shop), Peddapuram, East Godavari, Andhra Pradesh 533437",addressLine:"Campus Hub pickup point (partner shop)",addressLine2:"",city:"Peddapuram",postalCode:"533437",addressCategory:"OTHER",addressTag:"Campus Hub",userName:"Campus Hub",userPhone:"98XXXXXXXX"});id=r.data.addressId}
+ st.addr=id;$("addr").innerHTML=`<b>Campus Hub pickup point, Peddapuram</b> (saved address ${id}). Swiggy delivers here; a campus runner brings your order to your hostel block, about 15 minutes away.`}
+async function doSearch(){const q=$("q").value.trim();if(!q||!st.addr)return;const r=await mcp.call("search_restaurants",{query:q,addressId:st.addr});
+ const list=r.data.restaurants.filter(x=>x.availabilityStatus==="OPEN");
+ $("results").innerHTML=list.length?list.map(x=>`<div class="rest" id="rs_${x.id}" onclick="openMenu('${x.id}')"><div><b>${esc(x.name)}</b><small>${esc(x.cuisines.slice(0,3).join(", "))} · ${esc(x.areaName)} · ${x.deliveryTimeMinutes} min to pickup point</small></div><div><span class="badge">★ ${x.avgRating}</span></div></div>`).join(""):'<div class="mut">No open restaurants match.</div>'}
+async function openMenu(id){document.querySelectorAll(".rest").forEach(e=>e.classList.remove("sel"));const el=$("rs_"+id);if(el)el.classList.add("sel");
+ const r=await mcp.call("get_restaurant_menu",{restaurantId:id,addressId:st.addr});st.rest=r.data.restaurant;st.basket={};st.items=r.data.categories.flatMap(c=>c.items);
+ $("mtitle").textContent=r.data.restaurant.name+" - menu";$("menucard").style.display="";drawMenu()}
+function drawMenu(){$("menu").innerHTML=st.items.map(i=>`<div class="item"><span>${esc(i.name)} <span class="mut">${i.isVeg?"veg":"non-veg"}</span></span><span class="qty"><b>₹${i.price}</b><button onclick="chg('${i.id}',-1)">-</button><span>${st.basket[i.id]||0}</span><button onclick="chg('${i.id}',1)">+</button></span></div>`).join("");
+ const t=Object.entries(st.basket).reduce((s,[k,q])=>s+q*st.items.find(i=>i.id===k).price,0);$("sub").textContent="₹"+t;$("go").disabled=!t||st.joined;$("go").textContent="Join the "+$("hr").selectedOptions[0].text+" run"}
+function chg(id,d){st.basket[id]=Math.max(0,(st.basket[id]||0)+d);drawMenu()}
+const amount=o=>o.items.reduce((s,i)=>s+i.price*i.qty,0);
+function pickRest(){let x=Math.random()*W.reduce((a,b)=>a+b,0);for(let i=0;i<W.length;i++){x-=W[i];if(x<=0)return REST[i]}return REST[0]}
+function otherOrder(z){const r=pickRest(),ms=MENU[r.id],n=1+Math.floor(Math.random()*2),its=[];for(let k=0;k<n;k++){const m=ms[Math.floor(Math.random()*ms.length)];const e=its.find(i=>i.id===m.id);if(e)e.qty++;else its.push({id:m.id,name:m.name,price:m.price,qty:1})}
+ const bl=z=="girls"?"G"+(1+Math.floor(Math.random()*5)):"B"+(1+Math.floor(Math.random()*7));return{who:"Student",block:bl,restId:r.id,restName:r.name,items:its}}
+async function joinRun(){const f=fcInfo();st.joined=true;drawMenu();clearInterval(st.timer);
+ const mine={who:"You",block:$("blk").value,restId:st.rest.id,restName:st.rest.name,items:Object.entries(st.basket).filter(([k,q])=>q>0).map(([k,q])=>{const m=st.items.find(i=>i.id===k);return{id:m.id,name:m.name,price:m.price,qty:q}})};
+ st.pool=[mine];st.f=f;st.dispatched=false;$("run").style.display="";$("runinfo").textContent=`Block ${mine.block} (${f.z} hostels) · window ${$("hr").selectedOptions[0].text} · pooled with other students in your hostel group`;
+ $("slots").innerHTML=[...Array(CAP)].map(()=>'<div class="slot"></div>').join("");drawPool();
+ $("runnote").textContent="Other students in your hostel group are joining this run...";
+ st.timer=setInterval(()=>{if(st.pool.length<f.exp){st.pool.push(otherOrder(f.z));drawPool()}if(st.pool.length>=f.exp){clearInterval(st.timer);dispatch()}},850)}
+function drawPool(){const n=st.pool.length,f=st.f,left=Math.max(0,Math.round(f.hold*(1-(n-1)/Math.max(1,f.exp-1))));
+ [...$("slots").children].forEach((s,i)=>s.className="slot"+(i<n?" f":""));$("fee").textContent="₹"+fee(n);
+ $("status").textContent=st.dispatched?"Run closed":`${n} of ${f.exp} orders · leaves in ${left} min`;
+ $("pool").innerHTML='<table><tr><th>Student</th><th>Block</th><th>Restaurant</th><th>Items</th><th>Amount</th></tr>'+st.pool.map(o=>`<tr><td>${o.who}</td><td>${o.block}</td><td>${esc(o.restName)}</td><td>${esc(o.items.map(i=>i.qty+"x "+i.name).join(", "))}</td><td>₹${amount(o)}</td></tr>`).join("")+"</table>"}
+const STAGES=["Swiggy delivers to pickup point","Runner collects","On the way to campus","Delivered at block gates"];
+function drawStages(k){$("stages").innerHTML=STAGES.map((s,i)=>`<span class="chip ${i<k?"done":i==k?"on":""}">${i+1}. ${s}</span>`).join("")}
+drawStages(-1);
+function chunks(os){const out=[];let cur=[],sum=0;for(const o of os){const a=amount(o);if(sum+a>800&&cur.length){out.push(cur);cur=[];sum=0}cur.push(o);sum+=a}if(cur.length)out.push(cur);return out}
+async function dispatch(){st.dispatched=true;drawPool();const n=st.pool.length,f=st.f;$("status").textContent="Run closed";$("runnote").textContent="Your run has closed. The hub is placing Swiggy orders through MCP...";
+ await sleep(500);tab(2);const orders=[];const groups={};st.pool.forEach(o=>(groups[o.restId]=groups[o.restId]||[]).push(o));
+ const view=()=>{$("orders").innerHTML=orders.map(o=>`<div class="ocard ${o.status==="DELIVERED"?"dn":""}"><div><b>${esc(o.restName)}</b><div class="mut">${o.students} student${o.students>1?"s":""} pooled · item total ₹${o.item_total} · to pay ₹${o.to_pay} · within ₹1,000 limit ✓ · ${o.orderId}</div></div><div class="st">${o.status}<div class="mut">${o.eta||""}</div></div></div>`).join("")};
+ $("runner").textContent="Placing one Swiggy order per restaurant (carts are capped at ₹1,000; Cash payment).";drawStages(-1);
+ for(const [rid,os] of Object.entries(groups)){for(const ch of chunks(os)){const agg={};ch.forEach(o=>o.items.forEach(i=>agg[i.id]=(agg[i.id]||0)+i.qty));
+  const rn=ch[0].restName;await mcp.call("update_food_cart",{restaurantId:rid,restaurantName:rn,addressId:st.addr,cartItems:Object.entries(agg).map(([id,q])=>({menu_item_id:id,quantity:q}))});
+  const c=(await mcp.call("get_food_cart",{addressId:st.addr,restaurantName:rn})).data;
+  if(c.pricing.to_pay>1000){logLine("err","cap exceeded - split cart");continue}
+  const p=(await mcp.call("place_food_order",{addressId:st.addr,paymentMethod:"Cash"})).data;
+  orders.push({orderId:p.orderId,restName:rn,students:ch.length,item_total:c.pricing.item_total,to_pay:c.pricing.to_pay,fees:c.pricing.delivery_charge+c.pricing.taxes_and_charges,status:p.status,eta:p.estimatedDelivery});view()}}
+ let active=orders.slice();drawStages(0);$("runner").textContent="Swiggy riders are delivering to the pickup point in Peddapuram. The hub polls track_food_order.";
+ while(active.length){await sleep(1100);for(const o of active){const t=(await mcp.call("track_food_order",{orderId:o.orderId})).data.orders[0];o.status=t.orderStatus;o.eta=t.etaText;view();$("status").textContent="Swiggy order "+t.orderStatus.toLowerCase().replace(/_/g," ")}active=active.filter(o=>o.status!=="DELIVERED")}
+ drawStages(1);$("runner").textContent="All Swiggy orders are at the pickup point. A campus runner (student partner) collects them.";await sleep(1500);
+ drawStages(2);$("runner").textContent="Runner is on the way to campus (about 15 minutes).";$("status").textContent="Runner on the way";await sleep(2200);
+ drawStages(4);$("runner").textContent=`Delivered at the gates of ${[...new Set(st.pool.map(o=>o.block))].sort().join(", ")}. Students in girls' hostels do not need to leave after 8 PM.`;
+ $("status").textContent="Delivered";$("runnote").innerHTML=`Delivered to the gate of block <b>${st.pool[0].block}</b>. You paid a delivery fee of <b>₹${fee(n)}</b> (₹60 for a run of one). Order to door was about ${f.hold/2+35} minutes.`;
+ const fees=orders.reduce((s,o)=>s+o.fees,0);$("sumcard").style.display="";
+ $("sum").innerHTML=[[n,"students served in one run"],[orders.length,"Swiggy orders placed (instead of "+n+")"],["₹"+Math.round(fees/n),"Swiggy delivery + tax charge per student"],["₹"+Math.round(RUN/n),"campus-leg cost per student (one run, ₹"+RUN+")"],["₹"+fee(n),"fee paid by each student"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span class="mut">${k[1]}</span></div>`).join("");
+ st.joined=false;drawMenu()}
+// ---- AI planner tab ----
+$("days").innerHTML=DAYS.map((d,i)=>`<button id="d${i}" onclick="show(${i})">${d}</button>`).join("");
+function show(d){DAYS.forEach((_,i)=>$("d"+i).className=i==d?"on":"");const f=D.forecast[d],hrs=[...Array(16)].map((_,i)=>i+8),tot=hrs.map(h=>f.boys[h]+f.girls[h]),mx=Math.max(...tot);
+ $("bars").innerHTML=hrs.map((h,i)=>`<div class="bar${h>=19&&h<=21?" pk":""}" style="height:${100*tot[i]/mx}%"><span>${Math.round(tot[i])}</span></div>`).join("");$("lbl").innerHTML=hrs.map(h=>`<div>${h}</div>`).join("");
+ let rows='<tr><th>Window</th><th>Boys orders/hr</th><th>Girls orders/hr</th><th>Hold (min) boys / girls</th><th>Orders per run</th><th>Runs/hr</th><th>Runners</th></tr>';
+ for(const h of [19,20,21]){let runs=0,opr=[];for(const z of ["boys","girls"]){const r=f[z][h],hold=D.holds[d][z][h],e=Math.max(1,Math.min(CAP,r*hold/60));runs+=r/e;opr.push(e)}
+  rows+=`<tr><td>${h-12}-${h-11} PM</td><td>${f.boys[h].toFixed(0)}</td><td>${f.girls[h].toFixed(0)}</td><td>${D.holds[d].boys[h]} / ${D.holds[d].girls[h]}</td><td>${((opr[0]+opr[1])/2).toFixed(1)}</td><td>${runs.toFixed(1)}</td><td>${Math.ceil(runs/1.5)}</td></tr>`}
+ $("plan").innerHTML=rows}
+show(5);
+const S=D.sim,M=D.metrics;
+$("kpis").innerHTML=[[M.peak_hour_mae_model.toFixed(1),`avg error per peak hour (campus total); last-week rule: ${M.peak_hour_mae_naive.toFixed(1)}`],
+ [S.adaptive.orders_per_run,`orders per run with adaptive holds (fixed 20 min: ${S.fixed_20min.orders_per_run})`],
+ ["₹"+S.adaptive.cost_per_order,`campus-leg cost per order (fixed hold: ₹${S.fixed_20min.cost_per_order})`],
+ [S.peak_adaptive.avg_fill_pct+"%","average run fill in the 7-10 PM peak"],[S.adaptive.avg_wait_min+" min","average order-to-door time in the simulation"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span class="mut">${k[1]}</span></div>`).join("");
+$("kpinote").textContent="Results use SYNTHETIC demand built from the team's campus observations. Replace data/orders.csv with real pilot orders and re-run the pipeline for real numbers.";
+init();
+</script>
+
+</body></html>
